@@ -132,6 +132,30 @@ def dashboard_page():
                 animation: alertPulse 1s infinite ease-in-out !important;
             }
 
+            .restricted-entry-space {
+                height: 42px !important;
+                display: flex !important;
+                align-items: flex-end !important;
+                justify-content: center !important;
+                margin-bottom: 12px !important;
+                overflow: visible !important;
+            }
+
+            .restricted-entry-label {
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                gap: 6px !important;
+                padding: 5px 12px !important;
+                border-radius: 999px !important;
+                background-color: #fee2e2 !important;
+                border: 1px solid #fca5a5 !important;
+                color: #dc2626 !important;
+                font-weight: 700 !important;
+                font-size: 14px !important;
+                white-space: nowrap !important;
+                animation: restrictedTextBlink 1.2s infinite !important;
+            }           
         </style>
         """,
         unsafe_allow_html=True
@@ -482,25 +506,15 @@ Status: {classification}
                         status_key += "_alert"
                     if has_restricted_entry:
                         restricted_html = f"""
-                        <div style="
-                            height:24px;
-                            text-align:center;
-                            color:#dc2626;
-                            font-weight:700;
-                            font-size:15px;
-                            margin-bottom:8px;
-                            animation: restrictedTextBlink 1.2s infinite;
-                        ">
-                            ⛔ Restricted Entry Until {restricted_until_display}
+                        <div class="restricted-entry-space">
+                            <div class="restricted-entry-label">
+                                ⛔ Restricted Entry Until {restricted_until_display}
+                            </div>
                         </div>
                         """
                     else:
                         restricted_html = """
-                        <div style="
-                            height:24px;
-                            margin-bottom:8px;
-                        ">
-                        </div>
+                        <div class="restricted-entry-space"></div>
                         """
 
                     st.markdown(restricted_html, unsafe_allow_html=True)
